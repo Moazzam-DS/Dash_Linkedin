@@ -4,3 +4,5 @@ venv
 .env
 .idea
 *~
+.state/
+__pycache__/

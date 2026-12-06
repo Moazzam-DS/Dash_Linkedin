@@ -22,6 +22,11 @@ Open http://127.0.0.1:8050.
 
 Prices come from the PSX Data Portal (`dps.psx.com.pk`). If a feed can't be reached, the app shows demo data for that stock and says so in the yellow status line. Tick **Demo data** to try the app offline.
 
+## Telegram alerts (free, no server needed)
+
+`alert_bot.py` and `.github/workflows/psx-alerts.yml` run on GitHub Actions every 5 minutes. They send high-impact news, buy calls, sell calls and daily summaries to your Telegram.
+Setup takes about 10 minutes from a phone: see **[TELEGRAM_SETUP.md](TELEGRAM_SETUP.md)**.
+
 ## Put it on your iPhone
 
 An iPhone can't run Python, so the app runs on a server and your iPhone opens it in Safari.
@@ -62,5 +67,6 @@ iPhone can't wake a web app in the background unless a server sends real push me
 | `news.py` | Reads RSS feeds; sentiment and impact forecast |
 | `signals.py` | RSI, moving averages, 52-week range, Bollinger bands → buy/sell score |
 | `config.py` | Watchlist, sector map, news feeds, keyword weights |
+| `alert_bot.py` | Telegram alert bot (news, buy/sell calls, summaries, commands) |
 
 > **Not financial advice.** Signals and impact estimates come from simple rules over price history and headlines. Use them to decide what to look at, not as an instruction to trade.

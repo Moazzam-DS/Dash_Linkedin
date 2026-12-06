@@ -1,0 +1,56 @@
+name: PSX Telegram alerts
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes (GitHub may start it a few minutes late)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = normal run, test = send a test message, chatid = find your chat ID"
+        type: choice
+        options: [test, chatid, check]
+        default: test
+
+concurrency:
+  group: psx-alerts
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: psx_app/requirements-bot.txt
+
+      - run: pip install -r psx_app/requirements-bot.txt
+
+      # Remembers which alerts were already sent, so you don't get repeats.
+      - name: Restore bot memory
+        uses: actions/cache/restore@v4
+        with:
+          path: psx_app/.state
+          key: psx-state-${{ github.run_id }}
+          restore-keys: psx-state-
+
+      - name: Run alert bot
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE: ${{ github.event.inputs.mode || 'check' }}
+        run: python psx_app/alert_bot.py --mode "$MODE"
+
+      - name: Save bot memory
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: psx_app/.state
+          key: psx-state-${{ github.run_id }}
