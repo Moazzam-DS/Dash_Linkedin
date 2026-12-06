@@ -4,7 +4,9 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 14px; }
-.page { max-width: 1400px; margin: 0 auto; padding: 18px 20px 40px; }
+.page { max-width: 1400px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left)); }
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 a { color: var(--text); }
 
 .top { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
@@ -85,3 +87,60 @@ a { color: var(--text); }
 .chart-bar { display: flex; gap: 20px; align-items: center; }
 .dd { width: 220px; color: #111; }
 .foot { margin-top: 30px; color: var(--muted); font-size: 12px; text-align: center; }
+
+.install-tip { display: none; align-items: center; justify-content: space-between; gap: 10px; background: #14532d; border: 1px solid #166534;
+  border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 13.5px; }
+.install-tip button { background: none; border: none; color: var(--text); font-size: 16px; padding: 4px 8px; }
+.chart-graph { height: 720px; }
+
+/* ---------- phones (iPhone etc.) ---------- */
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .page { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
+  .top { gap: 12px; }
+  .top h1 { font-size: 24px; }
+  .sub { font-size: 13px; }
+  .index-box { flex: 1; min-width: 0; padding: 8px 12px; }
+  .index-box .val { font-size: 20px; }
+  .controls { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .controls .btn { flex: 1; min-height: 44px; }
+  .demo-toggle { width: 100%; }
+  .btn { min-height: 44px; font-size: 14px; }
+
+  .alerts { padding: 10px; }
+  .al-row { gap: 6px; }
+  .al-lbl { min-width: 100%; }
+  .chip { font-size: 13px; padding: 5px 10px; }
+
+  .tabs { overflow-x: auto; flex-wrap: nowrap !important; }
+  .tab { padding: 12px 10px !important; font-size: 13.5px; white-space: nowrap; min-height: 44px; }
+
+  .wl-input { flex: 1 1 100%; min-width: 0; width: 100%; font-size: 16px; /* 16px stops iPhone zooming in */ }
+  .tab { flex: 1 1 auto; padding: 12px 6px !important; font-size: 12.5px; white-space: normal; }
+  .wl .btn { flex: 1; }
+
+  /* signal table becomes a list of cards */
+  .sig-table, .sig-table tbody { display: block; background: none; }
+  .sig-table thead { display: none; }
+  .sig-table tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 10px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .sig-table tr.row-sb, .sig-table tr.row-b { border-color: #166534; }
+  .sig-table tr.row-ss, .sig-table tr.row-s { border-color: #7f1d1d; }
+  .sig-table td { border: none; padding: 0; }
+  .sig-table td[data-label]::before { content: attr(data-label); display: block; font-size: 10.5px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .5px; margin-bottom: 2px; }
+  .c-stock { grid-column: 1 / 3; }
+  .c-signal { grid-column: 3; text-align: right; }
+  .c-range, .c-plan, .c-why { grid-column: 1 / -1; }
+  .rb { width: 100%; }
+  .reasons { font-size: 13px; }
+
+  .radio label { display: inline-block; padding: 8px 4px; margin-right: 8px; }
+  .card { padding: 12px; }
+  .card .title { font-size: 15.5px; }
+  .forecast { gap: 6px 12px; }
+
+  .chart-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .dd { width: 100%; }
+  .chart-graph { height: 560px; }
+}

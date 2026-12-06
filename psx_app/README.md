@@ -22,6 +22,31 @@ Open http://127.0.0.1:8050.
 
 Prices come from the PSX Data Portal (`dps.psx.com.pk`). If a feed can't be reached, the app shows demo data for that stock and says so in the yellow status line. Tick **Demo data** to try the app offline.
 
+## Put it on your iPhone
+
+An iPhone can't run Python, so the app runs on a server and your iPhone opens it in Safari.
+Once you add it to your Home Screen, it works like a normal app: its own icon, full screen, no browser bar.
+
+**Option A – host it online (works anywhere, free):**
+1. Push this repo to GitHub.
+2. Sign up at [render.com](https://render.com), choose **New → Blueprint**, and pick this repo. Render reads `render.yaml` and deploys `psx_app` automatically.
+3. Open the `https://psx-pulse-….onrender.com` link in **Safari** on your iPhone.
+4. Tap **Share** (the square with an up arrow), then **Add to Home Screen**, then **Add**.
+5. Open **PSX Pulse** from your Home Screen and tap **Enable alerts**. You need iOS 16.4 or newer.
+
+Render's free plan sleeps after about 15 minutes with no visitors, so the first open after a break takes about 30–60 seconds.
+
+**Option B – run it on your computer and open it on the same Wi-Fi:**
+```bash
+cd psx_app
+HOST=0.0.0.0 python app.py        # Windows PowerShell: $env:HOST="0.0.0.0"; python app.py
+```
+Then open `http://<your-computer's-IP>:8050` in Safari on your iPhone and add it to your Home Screen as above.
+This only works while your computer is on and connected to the same network.
+
+**About alerts on iPhone:** alerts only work in the Home Screen app, not in a normal Safari tab, and only while the app is open or recently used.
+iPhone can't wake a web app in the background unless a server sends real push messages, and this app doesn't do that yet.
+
 ## Customise
 
 - **Watchlist**: edit it in the Signals tab (saved in your browser), or change `DEFAULT_WATCHLIST` in `config.py`.

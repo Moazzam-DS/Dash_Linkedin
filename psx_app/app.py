@@ -3,6 +3,7 @@
 Run:  python app.py   then open http://127.0.0.1:8050
 """
 
+import os
 from datetime import datetime, timezone
 
 import dash
@@ -15,8 +16,43 @@ import data
 import news as newsmod
 import signals as sig
 
-app = Dash(__name__, title="PSX Pulse", suppress_callback_exceptions=True)
+app = Dash(
+    __name__, title="PSX Pulse", suppress_callback_exceptions=True,
+    meta_tags=[
+        {"name": "viewport", "content": "width=device-width, initial-scale=1, viewport-fit=cover"},
+        {"name": "theme-color", "content": "#0b1220"},
+        # Lets iPhone run it full-screen from the Home Screen, like a normal app.
+        {"name": "apple-mobile-web-app-capable", "content": "yes"},
+        {"name": "mobile-web-app-capable", "content": "yes"},
+        {"name": "apple-mobile-web-app-title", "content": "PSX Pulse"},
+        {"name": "apple-mobile-web-app-status-bar-style", "content": "black-translucent"},
+    ],
+)
+app.index_string = app.index_string.replace(
+    "{%favicon%}",
+    '<link rel="manifest" href="/manifest.webmanifest">'
+    '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">'
+    '<link rel="icon" type="image/png" href="/assets/icon-192.png">',
+)
 server = app.server  # for gunicorn
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+@server.route("/manifest.webmanifest")
+def manifest():
+    from flask import send_from_directory
+    return send_from_directory(os.path.join(HERE, "pwa"), "manifest.webmanifest",
+                               mimetype="application/manifest+json")
+
+
+@server.route("/sw.js")
+def service_worker():
+    # Served from the site root so it covers the whole app (needed for iPhone alerts).
+    from flask import send_from_directory
+    resp = send_from_directory(os.path.join(HERE, "pwa"), "sw.js", mimetype="application/javascript")
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
 
 SIGNAL_CLASS = {"STRONG BUY": "sb", "BUY": "b", "HOLD": "h", "SELL": "s", "STRONG SELL": "ss"}
 
@@ -42,10 +78,11 @@ app.layout = html.Div(className="page", children=[
             html.Button("🔔 Enable alerts", id="enable-notify", className="btn btn-accent"),
         ]),
     ]),
+    html.Div(id="install-tip", className="install-tip"),
     html.Div(id="status", className="status"),
     html.Div(id="alerts", className="alerts"),
 
-    dcc.Tabs(id="tabs", value="signals", className="tabs", children=[
+    dcc.Tabs(id="tabs", value="signals", className="tabs", mobile_breakpoint=0, children=[
         dcc.Tab(label="Buy & Sell Signals", value="signals", className="tab", selected_className="tab-on"),
         dcc.Tab(label="News & Impact Forecast", value="news", className="tab", selected_className="tab-on"),
         dcc.Tab(label="Stock Chart", value="chart", className="tab", selected_className="tab-on"),
@@ -196,16 +233,17 @@ def signals_view(snap, watchlist):
     for r in snap["signals"]:
         cls = SIGNAL_CLASS[r["signal"]]
         rows.append(html.Tr(className=f"row-{cls}", children=[
-            html.Td([html.B(r["symbol"]), html.Div(r["sector"], className="muted small")]),
-            html.Td(f"{r['price']:,.2f}"),
-            html.Td(f"{r['change_pct']:+.2f}%", className="up" if r["change_pct"] >= 0 else "down"),
-            html.Td(f"{r['rsi']:.0f}"),
-            html.Td(range_bar(r)),
-            html.Td(html.Span(r["signal"], className=f"badge {cls}")),
+            html.Td([html.B(r["symbol"]), html.Div(r["sector"], className="muted small")], className="c-stock"),
+            html.Td(f"{r['price']:,.2f}", className="c-price", **{"data-label": "Price (Rs)"}),
+            html.Td(f"{r['change_pct']:+.2f}%", className="c-day " + ("up" if r["change_pct"] >= 0 else "down"),
+                    **{"data-label": "Day"}),
+            html.Td(f"{r['rsi']:.0f}", className="c-rsi", **{"data-label": "RSI"}),
+            html.Td(range_bar(r), className="c-range", **{"data-label": "52-week"}),
+            html.Td(html.Span(r["signal"], className=f"badge {cls}"), className="c-signal"),
             html.Td([html.Div(f"Target {r['target']:,.2f} ({r['upside_pct']:+.1f}%)"),
                      html.Div(f"Stop {r['stop']:,.2f}", className="muted small")] if "BUY" in r["signal"]
-                    else html.Span("—", className="muted")),
-            html.Td(html.Ul([html.Li(x) for x in r["reasons"]] or [html.Li("No strong pattern")],
+                    else html.Span("—", className="muted"), className="c-plan", **{"data-label": "Plan"}),
+            html.Td(className="c-why", children=html.Ul([html.Li(x) for x in r["reasons"]] or [html.Li("No strong pattern")],
                             className="reasons")),
         ]))
     return html.Div([
@@ -325,7 +363,8 @@ def chart_view(watchlist, snap):
                 {"label": "3M", "value": 63}, {"label": "6M", "value": 126},
                 {"label": "1Y", "value": 250}, {"label": "All", "value": 10000}]),
         ]),
-        dcc.Graph(id="chart", config={"displaylogo": False}, style={"height": "720px"}),
+        dcc.Graph(id="chart", className="chart-graph",
+                  config={"displaylogo": False, "responsive": True, "displayModeBar": False}),
         html.Div(id="chart-note", className="legend"),
     ])
 
@@ -362,8 +401,8 @@ def draw_chart(symbol, span, demo_value):
 
     fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                       margin=dict(l=10, r=10, t=60, b=10), hovermode="x unified",
-                      title=dict(text=f"{symbol} – price, averages and signals", x=0.01, y=0.985),
-                      legend=dict(orientation="h", y=1.02, x=1, xanchor="right", yanchor="bottom"))
+                      title=dict(text=symbol, x=0.01, y=0.985),
+                      legend=dict(orientation="h", y=1.02, x=1, xanchor="right", yanchor="bottom", font=dict(size=11)))
     fig.update_yaxes(gridcolor="rgba(148,163,184,0.12)")
     fig.update_xaxes(gridcolor="rgba(148,163,184,0.08)")
     fig.update_yaxes(title_text="Rs", row=1, col=1)
@@ -393,10 +432,7 @@ clientside_callback(
     """
     function(n) {
         if (!n) return window.dash_clientside.no_update;
-        if (!("Notification" in window)) { alert("This browser does not support notifications."); return ""; }
-        Notification.requestPermission().then(function(p) {
-            if (p === "granted") new Notification("PSX Pulse", {body: "Alerts are on. Keep this tab open."});
-        });
+        window.psxEnableAlerts();
         return "";
     }
     """,
@@ -423,7 +459,7 @@ clientside_callback(
                 body: s.title});
         });
         var canShow = ("Notification" in window) && Notification.permission === "granted" && !snap.demo;
-        if (canShow) fresh.slice(0, 5).forEach(function(f) { new Notification(f.title, {body: f.body}); });
+        if (canShow) fresh.slice(0, 5).forEach(function(f) { window.psxNotify(f.title, f.body); });
         if (!canShow) return seen;  // keep them pending until alerts are switched on
         var all = seen.concat(fresh.map(function(f) { return f.key; }));
         return all.slice(-500);
@@ -434,4 +470,5 @@ clientside_callback(
 
 
 if __name__ == "__main__":
-    app.run(debug=False, host="127.0.0.1", port=8050)
+    # HOST=0.0.0.0 lets a phone on the same Wi-Fi open it at http://<this-computer's-IP>:8050
+    app.run(debug=False, host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 8050)))
