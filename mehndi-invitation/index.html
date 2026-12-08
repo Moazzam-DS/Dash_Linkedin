@@ -6,17 +6,17 @@
 <title>Mehndi Invitation</title>
 <meta name="claude:search" content="An animated, tap-to-open Pakistani Mehndi invitation that plays like a short vertical video. Carved green doors open onto falling marigold petals, swaying genda garlands, flickering diyas and a dholki beat, then the invitation unfolds scene by scene: hosts, couple's names, date with live countdown, venue with map link, and RSVP. Wedding e-card, digital shaadi invite.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=Marcellus&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: festive but graceful — a family's warm call to a dholki night.
    IDEA: the carved haveli doorway you step through into a mehndi courtyard; the invite plays like a reel.
    PICTURE: marigold torans swaying over a mehndi-green arch, petals falling, diyas glowing, a turning mandala.
-   COLOUR and TYPE: mehndi green field, marigold orange + haldi yellow, one pink gota accent; Italiana names, Jost text, Amiri Bismillah.
+   COLOUR and TYPE: mehndi green field, marigold orange + haldi yellow, one pink gota accent; Cinzel names, Marcellus text, Nastaliq Urdu + Amiri Bismillah.
    LAYOUT: one 9:16 stage centred on any screen, story-style progress bars, tap to advance. */
 :root{color-scheme:dark;--g:#2f5d34;--gd:#1d3d22;--gl:#4c7a47;--sage:#a3b89c;--or:#f28c18;--ye:#f7c948;--pk:#e0457b;--iv:#fbf3df;--gold:#e3b75a}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%}
-body{background:radial-gradient(circle at 50% 30%,#3d6b3f,#14261a 75%);color:var(--iv);font:300 16px/1.5 Jost,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 50% 30%,#3d6b3f,#14261a 75%);color:var(--iv);font:400 16px/1.5 Marcellus,Georgia,serif;display:grid;place-items:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
 #stage{position:relative;width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*19.5/9));overflow:hidden;background:var(--sage);container-type:size;box-shadow:0 30px 80px #0008;user-select:none}
 .arch{position:absolute;left:8cqw;right:8cqw;top:7cqh;bottom:4cqh;border-radius:42cqw 42cqw 0 0;background:radial-gradient(ellipse at 50% 35%,var(--gl),var(--g) 55%,var(--gd));box-shadow:inset 0 0 0 .6cqw var(--gold),inset 0 0 0 1.6cqw var(--g),inset 0 0 0 1.9cqw #e3b75a88,0 2cqw 6cqw #0005}
 #petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
@@ -35,23 +35,25 @@ body{background:radial-gradient(circle at 50% 30%,#3d6b3f,#14261a 75%);color:var
 @keyframes rise{to{opacity:1;transform:none;filter:none}}
 .mandala{position:absolute;width:78cqw;left:50%;top:50%;margin:-39cqw 0 0 -39cqw;opacity:.16;animation:spin 60s linear infinite;pointer-events:none;z-index:3}
 @keyframes spin{to{transform:rotate(360deg)}}
-.cap{font:400 3.1cqw/1.9 Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase}
-.sm{font:400 2.8cqw/1.8 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.cap{font:400 4.1cqw/1.7 Marcellus,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 .3cqw .8cqw #0007}
+.sm{font:400 3.5cqw/1.65 Marcellus,Georgia,serif;letter-spacing:.06em;text-shadow:0 .3cqw .8cqw #0007}
 .ar{font:700 7.4cqw/1.6 Amiri,serif;color:var(--ye);direction:rtl;text-shadow:0 0 3cqw #f7c94855}
-.script{font:400 11cqw/1 "Pinyon Script",cursive;color:var(--ye);margin:1.5cqh 0;text-shadow:0 .4cqw 0 #0003}
-.name{font:400 9.6cqw/1.12 Italiana,serif;letter-spacing:.42em;margin-right:-.42em;color:var(--iv);text-shadow:0 0 4cqw #fbf3df40}
-.with{font:500 3cqw/1 Jost;letter-spacing:.4em;margin:3.2cqh 0;color:var(--ye)}
+.ur{font:700 13cqw/2 "Noto Nastaliq Urdu",serif;color:var(--ye);direction:rtl;margin:-1cqh 0 -2cqh;text-shadow:0 .5cqw 0 #0005,0 0 4cqw #f28c1866}
+.urs{font:500 4.6cqw/2.2 "Noto Nastaliq Urdu",serif;direction:rtl;color:var(--iv);text-shadow:0 .3cqw .8cqw #0007}
+.name{font:700 10.5cqw/1.15 Cinzel,Georgia,serif;letter-spacing:.14em;margin-right:-.14em;color:var(--iv);text-shadow:0 .5cqw 0 #12291699,0 0 5cqw #f7c94855}
+.name.s{font-size:8.6cqw}
+.with{font:400 4.4cqw/1 Marcellus,serif;letter-spacing:.2em;margin:2.6cqh 0;color:var(--ye);text-shadow:0 .3cqw .8cqw #0007}
 .leaf{width:15cqw;margin-bottom:2cqh}
 .rule{display:flex;align-items:center;gap:2cqw;width:52cqw;margin:2.4cqh auto;color:var(--gold)}
 .rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor;opacity:.7}
 .rule i{width:2cqw;height:2cqw;background:var(--pk);transform:rotate(45deg);box-shadow:0 0 0 .5cqw var(--gold)}
-.big{font:400 13cqw/1 Italiana,serif;color:var(--ye)}
+.big{font:700 15cqw/1.05 Cinzel,serif;color:var(--ye);text-shadow:0 .6cqw 0 #0004}
 .big sup{font-size:.35em;vertical-align:1.3em;margin-left:.3cqw}
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;margin-top:3cqh;width:100%}
 .cd div{border:1px solid #e3b75a99;border-radius:2cqw;padding:1.4cqh 0;background:#0000001f}
-.cd b{display:block;font:400 7cqw/1.1 Italiana,serif;color:var(--iv)}
-.cd span{font:400 2.2cqw Jost;letter-spacing:.15em;text-transform:uppercase;opacity:.8}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:1.5cqw;min-height:44px;padding:1.3cqh 5cqw;margin:1cqh .8cqw 0;border-radius:99px;background:var(--or);color:#2a1606;font:500 3cqw Jost;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;box-shadow:0 .8cqw 0 #b45f0a,0 1.5cqw 3cqw #0004}
+.cd b{display:block;font:700 7cqw/1.1 Cinzel,serif;color:var(--iv)}
+.cd span{font:400 2.8cqw Marcellus,serif;letter-spacing:.06em;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:1.5cqw;min-height:44px;padding:1.3cqh 5cqw;margin:1cqh .8cqw 0;border-radius:99px;background:var(--or);color:#2a1606;font:400 3.6cqw Marcellus,serif;letter-spacing:.06em;text-decoration:none;border:0;cursor:pointer;box-shadow:0 .8cqw 0 #b45f0a,0 1.5cqw 3cqw #0004}
 .btn.alt{background:var(--iv);box-shadow:0 .8cqw 0 #c9bb98,0 1.5cqw 3cqw #0004}
 .btn:focus-visible,#mute:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
 .it{font-style:italic}
@@ -70,13 +72,13 @@ body{background:radial-gradient(circle at 50% 30%,#3d6b3f,#14261a 75%);color:var
 #doors.gone{display:none}
 .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40cqw;height:40cqw;border-radius:50%;background:radial-gradient(circle,#f7c948,#f28c18 60%,#c4660b);display:grid;place-items:center;text-align:center;color:#3a1d04;box-shadow:0 0 0 1.4cqw #fbf3df,0 0 0 2cqw var(--gold),0 2cqw 6cqw #0007;transition:opacity .6s,transform .6s;animation:pulse 1.8s ease-in-out infinite}
 #doors.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.4);animation:none}
-.seal b{font:400 12cqw/1 "Pinyon Script",cursive;display:block}
-.seal small{font:500 2.6cqw Jost;letter-spacing:.25em;text-transform:uppercase}
+.seal b{font:700 11cqw/1.5 "Noto Nastaliq Urdu",serif;display:block;margin:-2cqw 0 2.5cqw}
+.seal small{font:700 3cqw "Cinzel",serif;letter-spacing:.08em}
 @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.05)}}
-.tapnote{position:absolute;bottom:9cqh;left:0;right:0;text-align:center;font:400 3.2cqw Jost;letter-spacing:.3em;text-transform:uppercase;color:var(--iv);animation:blink 1.6s infinite}
+.tapnote{position:absolute;bottom:9cqh;left:0;right:0;text-align:center;font:400 4cqw Marcellus,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--iv);text-shadow:0 .3cqw .8cqw #000a;animation:blink 1.6s infinite}
 #doors.open .tapnote{opacity:0}
 @keyframes blink{50%{opacity:.35}}
-.hint{position:absolute;bottom:4.4cqh;left:0;right:0;text-align:center;font:400 2.3cqw Jost;letter-spacing:.2em;text-transform:uppercase;opacity:.55;z-index:7;pointer-events:none}
+.hint{position:absolute;bottom:4.4cqh;left:0;right:0;text-align:center;font:400 2.8cqw Marcellus,serif;letter-spacing:.08em;opacity:.6;z-index:7;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.strand,.mandala,.fl,.seal,.tapnote{animation:none!important}.on .rv{animation-duration:.01s}.door{transition-duration:.4s}}
 </style>
 </head>
@@ -99,9 +101,9 @@ body{background:radial-gradient(circle at 50% 30%,#3d6b3f,#14261a 75%);color:var
     <svg class="leaf rv" viewBox="0 0 60 80" fill="none" stroke="#fbf3df" stroke-width="1.2" stroke-linecap="round"><path d="M28 78C26 60 30 44 40 30M34 40C30 30 34 10 46 4M40 30C46 24 52 24 58 22M36 36C28 34 22 30 18 22"/><path d="M46 4c-6 2-8 8-6 12 4-2 8-6 6-12zM58 22c-4-3-9-2-11 1 4 2 8 2 11-1zM18 22c5 0 8 4 7 8-4-1-7-4-7-8zM40 30c-4-4-10-4-12-1 4 3 9 3 12 1zM32 52c-6-2-12 0-13 4 5 1 10 0 13-4zM36 46c5-4 11-4 13-1-4 3-9 3-13 1z"/></svg>
     <p class="cap rv" style="--d:.3s">Mr &amp; Mrs Asif Muzamil</p>
     <div class="rule rv" style="--d:.8s"><i></i></div>
-    <p class="cap rv" style="--d:1.2s">invite you to celebrate<br>the</p>
-    <p class="script rv" style="--d:1.8s">Mehndi</p>
-    <p class="cap rv" style="--d:2.4s">of</p>
+    <p class="cap rv" style="--d:1.2s">invite you to celebrate</p>
+    <p class="ur rv" style="--d:1.8s">رسمِ حنا</p>
+    <p class="cap rv" style="--d:2.4s">the Mehndi of</p>
   </section>
 
   <section class="scene" data-ms="7000">
@@ -132,13 +134,14 @@ body{background:radial-gradient(circle at 50% 30%,#3d6b3f,#14261a 75%);color:var
 
   <section class="scene" data-ms="0">
     <p class="sm rv">The Mehndi of</p>
-    <p class="name rv" style="--d:.3s;font-size:7.6cqw;margin-top:1cqh">SAMIN</p>
+    <p class="name s rv" style="--d:.3s;margin-top:1cqh">SAMIN</p>
     <p class="with rv" style="--d:.5s;margin:1.4cqh 0">&amp;</p>
-    <p class="name rv" style="--d:.7s;font-size:7.6cqw">SARMAD</p>
+    <p class="name s rv" style="--d:.7s">SARMAD</p>
     <div class="rule rv" style="--d:1s"><i></i></div>
     <p class="sm rv" style="--d:1.2s">Friday · 25 Dec 2026 · 7:00 pm<br>Margalla Event Lawn, D-12, Islamabad</p>
-    <p class="sm it rv" style="--d:1.6s;margin-top:2.4cqh;color:var(--ye)">RSVP</p>
-    <p class="cap it rv" style="--d:1.8s">Usman Asif · 0324 5100003</p>
+    <p class="urs rv" style="--d:1.4s">آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی</p>
+    <p class="sm rv" style="--d:1.6s;margin-top:1cqh;color:var(--ye)">RSVP</p>
+    <p class="cap rv" style="--d:1.8s">Usman Asif · 0324 5100003</p>
     <div class="rv" style="--d:2.2s;margin-top:1.5cqh">
       <a class="btn" target="_blank" rel="noopener" href="https://wa.me/923245100003?text=Assalam%20o%20Alaikum!%20Confirming%20attendance%20for%20Samin%20%26%20Sarmad%27s%20Mehndi%20on%2025%20Dec.">WhatsApp</a>
       <a class="btn alt" href="tel:+923245100003">Call</a>
@@ -154,7 +157,7 @@ body{background:radial-gradient(circle at 50% 30%,#3d6b3f,#14261a 75%);color:var
   <div id="doors" role="button" tabindex="0" aria-label="Open the invitation">
     <div class="door l"><svg viewBox="0 0 50 178" preserveAspectRatio="none" id="dl"></svg></div>
     <div class="door r"><svg viewBox="0 0 50 178" preserveAspectRatio="none" id="dr"></svg></div>
-    <div class="seal"><div><b>Mehndi</b><small>Samin &amp; Sarmad</small></div></div>
+    <div class="seal"><div><b>مہندی</b><small>Samin &amp; Sarmad</small></div></div>
     <p class="tapnote">Tap to open</p>
   </div>
 </div>
@@ -218,9 +221,16 @@ function ta(t,v){const b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.
   const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=420;og.gain.setValueAtTime(v*.35,t);og.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(og).connect(master);o.start(t);o.stop(t+.1);}
 function bell(t,f){[1,2.76,5.4].forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h;g.gain.setValueAtTime(.18/(i+1),t);g.gain.exponentialRampToValueAtTime(.001,t+2.2/(i+1));o.connect(g).connect(master);o.start(t);o.stop(t+2.5);});}
 function sched(){const spb=60/118/2;while(next<ac.currentTime+.12){const c=pat[step%16];if(c==='D')dha(next);else if(c==='t')ta(next,step%4===3?.5:.32);step++;next+=spb;}}
-function startAudio(){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.45;master.connect(ac.destination);ac.resume();
+/* song: put the MP3 beside this page as song.mp3; it starts at SONG_START seconds. Without it, the dholki plays. */
+const SONG='song.mp3',SONG_START=0;let song=null;
+function startSong(){const a=new Audio(SONG+'#t='+SONG_START);a.loop=false;a.volume=0;a.preload='auto';
+  a.addEventListener('loadedmetadata',()=>{if(a.currentTime<SONG_START-1)a.currentTime=SONG_START;});
+  a.addEventListener('ended',()=>{a.currentTime=SONG_START;a.play();});
+  return a.play().then(()=>{song=a;let v=0;const f=setInterval(()=>{v=Math.min(.9,v+.05);if(!muted)a.volume=v;if(v>=.9)clearInterval(f);},120);return true;}).catch(()=>false);}
+function startAudio(){startSong().then(ok=>{if(!ok)startDhol();});}
+function startDhol(){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.45;master.connect(ac.destination);ac.resume();
   const t=ac.currentTime+.05;[523,659,784].forEach((f,i)=>bell(t+i*.35,f));next=t+1.4;beatT=setInterval(sched,25);}catch(e){$('#mute').style.display='none';}}
-$('#mute').onclick=e=>{e.stopPropagation();if(!ac)return;muted=!muted;master.gain.setTargetAtTime(muted?0:.45,ac.currentTime,.05);$('#mute').textContent=muted?'✕':'♪';$('#mute').setAttribute('aria-label',muted?'Play music':'Mute music');};
+$('#mute').onclick=e=>{e.stopPropagation();if(!ac&&!song)return;muted=!muted;if(song)song.muted=muted;else master.gain.setTargetAtTime(muted?0:.45,ac.currentTime,.05);$('#mute').textContent=muted?'✕':'♪';$('#mute').setAttribute('aria-label',muted?'Play music':'Mute music');};
 
 /* scenes, story-style */
 const S=[...document.querySelectorAll('.scene')];
