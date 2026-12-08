@@ -212,25 +212,34 @@ const loop=()=>{const w=cv.clientWidth,h=cv.clientHeight;cx.clearRect(0,0,w,h);
   if(raining)requestAnimationFrame(loop);};
 const startRain=()=>{if(reduce)return;size();P=Array.from({length:55},()=>mk(true));raining=true;loop();};
 
-/* dholki beat (synthesised, no external audio) */
-let ac,master,beatT,next=0,step=0,muted=false;
-const pat='D..tt.D.D.tt.Dt.'; // dha . . ta ta . dha . | dha . ta ta . dha ta .
-function dha(t){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(52,t+.25);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(master);o.start(t);o.stop(t+.5);}
-function ta(t,v){const b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(d.length*.12));
-  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2200;f.Q.value=1.4;g.gain.value=v;s.connect(f).connect(g).connect(master);s.start(t);
-  const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=420;og.gain.setValueAtTime(v*.35,t);og.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(og).connect(master);o.start(t);o.stop(t+.1);}
-function bell(t,f){[1,2.76,5.4].forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h;g.gain.setValueAtTime(.18/(i+1),t);g.gain.exponentialRampToValueAtTime(.001,t+2.2/(i+1));o.connect(g).connect(master);o.start(t);o.stop(t+2.5);});}
-function sched(){const spb=60/118/2;while(next<ac.currentTime+.12){const c=pat[step%16];if(c==='D')dha(next);else if(c==='t')ta(next,step%4===3?.5:.32);step++;next+=spb;}}
-/* song: put the MP3 beside this page as song.mp3; it starts at SONG_START seconds. Without it, the dholki plays. */
-const SONG='song.mp3',SONG_START=0;let song=null;
-function startSong(){const a=new Audio(SONG+'#t='+SONG_START);a.loop=false;a.volume=0;a.preload='auto';
-  a.addEventListener('loadedmetadata',()=>{if(a.currentTime<SONG_START-1)a.currentTime=SONG_START;});
-  a.addEventListener('ended',()=>{a.currentTime=SONG_START;a.play();});
-  return a.play().then(()=>{song=a;let v=0;const f=setInterval(()=>{v=Math.min(.9,v+.05);if(!muted)a.volume=v;if(v>=.9)clearInterval(f);},120);return true;}).catch(()=>false);}
-function startAudio(){startSong().then(ok=>{if(!ok)startDhol();});}
-function startDhol(){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.45;master.connect(ac.destination);ac.resume();
-  const t=ac.currentTime+.05;[523,659,784].forEach((f,i)=>bell(t+i*.35,f));next=t+1.4;beatT=setInterval(sched,25);}catch(e){$('#mute').style.display='none';}}
-$('#mute').onclick=e=>{e.stopPropagation();if(!ac&&!song)return;muted=!muted;if(song)song.muted=muted;else master.gain.setTargetAtTime(muted?0:.45,ac.currentTime,.05);$('#mute').textContent=muted?'✕':'♪';$('#mute').setAttribute('aria-label',muted?'Play music':'Mute music');};
+/* dholki night, synthesised live: bass dha + ghumak, treble ta, chamcha (spoon on the rim), taali claps */
+let ac,master,bus,beatT,next=0,step=0,muted=false;
+const BASS='D..D..D.D..D..G.',TREB='..t..t.t..t.t.tt',FILL='..t..t.ttttt.ttt',SPOON='c.c.c.c.c.c.c.c.',CLAP='....x.......x...';
+const env=(g,t,v,d)=>{g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);};
+let noiseBuf;const noise=()=>{if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}const s=ac.createBufferSource();s.buffer=noiseBuf;return s;};
+function dha(t,ghumak){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+  if(ghumak){o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(125,t+.32);env(g,t,1,.6);}
+  else{o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(58,t+.2);env(g,t,1,.42);}
+  o.connect(g).connect(bus);o.start(t);o.stop(t+.7);
+  const n=noise(),f=ac.createBiquadFilter(),ng=ac.createGain();f.type='lowpass';f.frequency.value=900;env(ng,t,.35,.04);n.connect(f).connect(ng).connect(bus);n.start(t);n.stop(t+.05);}
+function ta(t,v){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(380,t+.08);env(g,t,v*.5,.12);o.connect(g).connect(bus);o.start(t);o.stop(t+.14);
+  const n=noise(),f=ac.createBiquadFilter(),ng=ac.createGain();f.type='bandpass';f.frequency.value=2600;f.Q.value=1.2;env(ng,t,v,.07);n.connect(f).connect(ng).connect(bus);n.start(t);n.stop(t+.08);}
+function spoon(t,v){[3150,4730,6200].forEach((fr,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=fr;env(g,t,v/(i+2),.05+.03*(2-i));o.connect(g).connect(master);o.start(t);o.stop(t+.12);});}
+function clap(t){[0,.011,.022].forEach((d,i)=>{const n=noise(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=1300;f.Q.value=.9;env(g,t+d,i==2?.7:.45,i==2?.16:.02);n.connect(f).connect(g).connect(bus);n.start(t+d);n.stop(t+d+.2);});}
+function bell(t,f){[1,2.76,5.4].forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h;env(g,t,.16/(i+1),2.2/(i+1));o.connect(g).connect(bus);o.start(t);o.stop(t+2.5);});}
+function sched(){const sp=60/96/4;while(next<ac.currentTime+.15){const k=step%16,bar=(step/16|0)%4,tr=bar===3?FILL:TREB;
+  if(BASS[k]==='D')dha(next,false);if(BASS[k]==='G')dha(next,true);
+  if(tr[k]==='t')ta(next,k%4===3?.55:.38);
+  if(SPOON[k]==='c')spoon(next,k%4===0?.14:.08);
+  if(CLAP[k]==='x'&&step>=32)clap(next);
+  step++;next+=sp;}}
+function startAudio(){try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  master=ac.createGain();master.gain.value=.5;const comp=ac.createDynamicsCompressor();master.connect(comp).connect(ac.destination);
+  bus=ac.createGain();bus.connect(master);
+  const rv=ac.createConvolver(),ir=ac.createBuffer(2,ac.sampleRate*1.2,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);}
+  rv.buffer=ir;const wet=ac.createGain();wet.gain.value=.18;bus.connect(rv).connect(wet).connect(master);
+  const t=ac.currentTime+.05;[523,659,784].forEach((f,i)=>bell(t+i*.3,f));next=t+1.2;beatT=setInterval(sched,25);}catch(e){$('#mute').style.display='none';}}
+$('#mute').onclick=e=>{e.stopPropagation();if(!ac)return;muted=!muted;master.gain.setTargetAtTime(muted?0:.5,ac.currentTime,.05);$('#mute').textContent=muted?'✕':'♪';$('#mute').setAttribute('aria-label',muted?'Play music':'Mute music');};
 
 /* scenes, story-style */
 const S=[...document.querySelectorAll('.scene')];
